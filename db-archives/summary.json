@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-11-01T00:05:06.937Z",
+  "generatedAt": "2026-12-01T00:05:03.008Z",
   "source": "crash_results.db",
   "regeneratedThisRun": [
-    "2026-10"
+    "2026-11"
   ],
   "rowsWithoutTimestamp": 0,
-  "totalRows": 775182,
+  "totalRows": 867177,
   "months": [
     {
       "month": "2026-01",
@@ -2672,6 +2672,288 @@
           "multiplier": 10466.686,
           "timestamp": "Sat, 10 Oct 2026 21:29:31 GMT",
           "ts_ms": 1791667771000
+        }
+      ]
+    },
+    {
+      "month": "2026-11",
+      "generatedAt": "2026-12-01T00:05:02.975Z",
+      "source": "crash_results.db",
+      "csvFile": "crash_2026-11.csv",
+      "rows": 91995,
+      "firstResult": "2026-11-01T00:00:01.000Z",
+      "lastResult": "2026-11-30T23:59:34.000Z",
+      "coverage": {
+        "daysWithData": 30,
+        "largestGapSeconds": 4215,
+        "largestGapStart": "2026-11-03T06:19:04.000Z"
+      },
+      "multiplier": {
+        "min": 1,
+        "max": 5080069,
+        "mean": 76.126071,
+        "median": 1.969469,
+        "p25": 1.317427,
+        "p75": 3.935226,
+        "p90": 9.830589,
+        "p95": 19.52446,
+        "p99": 99.16751
+      },
+      "distribution": [
+        {
+          "tier": "red",
+          "range": "< 1.01x",
+          "count": 1890,
+          "percent": 2.0545
+        },
+        {
+          "tier": "orange",
+          "range": "1.01x - 1.99x",
+          "count": 44817,
+          "percent": 48.7168
+        },
+        {
+          "tier": "green",
+          "range": "2x - 99.99x",
+          "count": 44380,
+          "percent": 48.2418
+        },
+        {
+          "tier": "purple",
+          "range": "100x - 999.99x",
+          "count": 807,
+          "percent": 0.8772
+        },
+        {
+          "tier": "turquoise",
+          "range": ">= 1000x",
+          "count": 101,
+          "percent": 0.1098
+        }
+      ],
+      "thresholds": [
+        {
+          "atLeast": 1.01,
+          "count": 90105,
+          "percent": 97.9455
+        },
+        {
+          "atLeast": 2,
+          "count": 45288,
+          "percent": 49.2288
+        },
+        {
+          "atLeast": 5,
+          "count": 18155,
+          "percent": 19.7348
+        },
+        {
+          "atLeast": 10,
+          "count": 9021,
+          "percent": 9.806
+        },
+        {
+          "atLeast": 50,
+          "count": 1770,
+          "percent": 1.924
+        },
+        {
+          "atLeast": 100,
+          "count": 908,
+          "percent": 0.987
+        },
+        {
+          "atLeast": 1000,
+          "count": 101,
+          "percent": 0.1098
+        }
+      ],
+      "instantCrashes": {
+        "count": 1890,
+        "percent": 2.0545
+      },
+      "resultsPerDay": [
+        {
+          "date": "2026-11-01",
+          "count": 3055
+        },
+        {
+          "date": "2026-11-02",
+          "count": 2967
+        },
+        {
+          "date": "2026-11-03",
+          "count": 2972
+        },
+        {
+          "date": "2026-11-04",
+          "count": 3007
+        },
+        {
+          "date": "2026-11-05",
+          "count": 3080
+        },
+        {
+          "date": "2026-11-06",
+          "count": 3077
+        },
+        {
+          "date": "2026-11-07",
+          "count": 3041
+        },
+        {
+          "date": "2026-11-08",
+          "count": 3032
+        },
+        {
+          "date": "2026-11-09",
+          "count": 3129
+        },
+        {
+          "date": "2026-11-10",
+          "count": 3100
+        },
+        {
+          "date": "2026-11-11",
+          "count": 3029
+        },
+        {
+          "date": "2026-11-12",
+          "count": 3081
+        },
+        {
+          "date": "2026-11-13",
+          "count": 3073
+        },
+        {
+          "date": "2026-11-14",
+          "count": 3055
+        },
+        {
+          "date": "2026-11-15",
+          "count": 3075
+        },
+        {
+          "date": "2026-11-16",
+          "count": 3030
+        },
+        {
+          "date": "2026-11-17",
+          "count": 3089
+        },
+        {
+          "date": "2026-11-18",
+          "count": 3057
+        },
+        {
+          "date": "2026-11-19",
+          "count": 3127
+        },
+        {
+          "date": "2026-11-20",
+          "count": 3075
+        },
+        {
+          "date": "2026-11-21",
+          "count": 3049
+        },
+        {
+          "date": "2026-11-22",
+          "count": 3101
+        },
+        {
+          "date": "2026-11-23",
+          "count": 3070
+        },
+        {
+          "date": "2026-11-24",
+          "count": 3038
+        },
+        {
+          "date": "2026-11-25",
+          "count": 3173
+        },
+        {
+          "date": "2026-11-26",
+          "count": 3041
+        },
+        {
+          "date": "2026-11-27",
+          "count": 3085
+        },
+        {
+          "date": "2026-11-28",
+          "count": 3078
+        },
+        {
+          "date": "2026-11-29",
+          "count": 3087
+        },
+        {
+          "date": "2026-11-30",
+          "count": 3122
+        }
+      ],
+      "topMultipliers": [
+        {
+          "gameId": "fa949a46-f06a-4c29-a467-3439c2ce075e",
+          "multiplier": 5080069,
+          "timestamp": "Sun, 08 Nov 2026 01:53:17 GMT",
+          "ts_ms": 1794102797000
+        },
+        {
+          "gameId": "6702c29c-f6ce-4bf3-94d4-d408c6cc4c26",
+          "multiplier": 697967.44,
+          "timestamp": "Tue, 24 Nov 2026 22:09:39 GMT",
+          "ts_ms": 1795558179000
+        },
+        {
+          "gameId": "980a85b3-9589-4ec0-af65-416b827a170c",
+          "multiplier": 251688.03,
+          "timestamp": "Fri, 27 Nov 2026 08:28:23 GMT",
+          "ts_ms": 1795768103000
+        },
+        {
+          "gameId": "39475d93-3c30-412b-af53-ae84a8d9f3cd",
+          "multiplier": 41704.027,
+          "timestamp": "Mon, 16 Nov 2026 01:24:33 GMT",
+          "ts_ms": 1794792273000
+        },
+        {
+          "gameId": "dcb4c3a1-03fb-4d31-8533-6375b4653f64",
+          "multiplier": 32500.078,
+          "timestamp": "Sun, 22 Nov 2026 06:13:31 GMT",
+          "ts_ms": 1795328011000
+        },
+        {
+          "gameId": "d7d85b25-8da3-4264-95d0-25ffb5689136",
+          "multiplier": 13347.494,
+          "timestamp": "Fri, 27 Nov 2026 05:54:04 GMT",
+          "ts_ms": 1795758844000
+        },
+        {
+          "gameId": "58baa633-14dc-4313-bbcf-d840a9963012",
+          "multiplier": 12124.719,
+          "timestamp": "Sun, 15 Nov 2026 00:48:02 GMT",
+          "ts_ms": 1794703682000
+        },
+        {
+          "gameId": "51157c99-94a6-47cd-9996-88c38c6b5b66",
+          "multiplier": 11623.791,
+          "timestamp": "Wed, 11 Nov 2026 08:47:10 GMT",
+          "ts_ms": 1794386830000
+        },
+        {
+          "gameId": "f1a106f7-580f-466f-81bf-a9e4913ff857",
+          "multiplier": 11511.82,
+          "timestamp": "Tue, 03 Nov 2026 05:29:44 GMT",
+          "ts_ms": 1793683784000
+        },
+        {
+          "gameId": "69bc5096-6639-4515-803e-31840eeac0be",
+          "multiplier": 10938.004,
+          "timestamp": "Wed, 25 Nov 2026 00:41:56 GMT",
+          "ts_ms": 1795567316000
         }
       ]
     }
