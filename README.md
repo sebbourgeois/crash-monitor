@@ -8,7 +8,7 @@
 [![Puppeteer](https://img.shields.io/badge/capture-Puppeteer%20%2B%20CDP-40B5A4?style=flat-square&logo=puppeteer&logoColor=white)](https://pptr.dev)
 [![SQLite](https://img.shields.io/badge/storage-SQLite%20WAL-003B57?style=flat-square&logo=sqlite&logoColor=white)](https://sqlite.org)
 [![Docker](https://img.shields.io/badge/docker-ready-2496ED?style=flat-square&logo=docker&logoColor=white)](./DOCKER.md)
-[![Dataset](https://img.shields.io/badge/dataset-1.33M%20rounds-8b5cf6?style=flat-square)](#public-dataset)
+[![Dataset](https://img.shields.io/badge/dataset-1.73M%20rounds-8b5cf6?style=flat-square)](#public-dataset)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue?style=flat-square)](./LICENSE)
 
 [Features](#features) • [Getting started](#getting-started) • [Configuration](#configuration) • [Dashboards](#dashboards) • [Public dataset](#public-dataset) • [Monthly archives](#monthly-archives) • [API](#api) • [How it works](#how-it-works) • [Reliability](#reliability) • [Deployment](#deployment) • [Troubleshooting](#troubleshooting)
@@ -23,7 +23,7 @@ Crash Monitor opens each site's Crash page in a headless browser, reads the live
 
 Every site is fully independent, with its own browser, database, streak counters and stall watchdog, so one site going down never disturbs the others' archives.
 
-The monthly exports are committed to this repository, which makes it an open [dataset](#public-dataset) of 1.3 million rounds as well as a tool.
+The monthly exports are committed to this repository, which makes it an open [dataset](#public-dataset) of 1.7 million rounds as well as a tool.
 
 > [!NOTE]
 > This tool is **read-only**. It observes public crash feeds without placing bets, clicking, or otherwise interacting with the pages. It is intended for statistical analysis, research and learning.
@@ -211,13 +211,13 @@ The `.db` files are gitignored, but the monthly archives are committed. Clone or
 
 | Site | Archive | Since | Rounds | Mean | Max | Instant crash % |
 |---|---|---|---:|---:|---:|---:|
-| **Stake** | [`db-archives/`](./db-archives) | `2026-01-16` | 775,182 | 13.71x | 399,026x | 1.95 % |
-| **Shuffle** | [`db-archives-shuffle/`](./db-archives-shuffle) | `2026-08-15` | 238,968 | 15.04x | 763,927x | 2.00 % |
-| **Roobet** | [`db-archives-roobet/`](./db-archives-roobet) | `2026-09-01` | 216,324 | 86.08x | 16,487,036x | 4.91 % |
-| **Goated** | [`db-archives-goated/`](./db-archives-goated) | `2026-09-30` | 103,611 | 11.37x | 45,722x | 1.99 % |
-| **Total** | | | **1,334,085** | | | |
+| **Stake** | [`db-archives/`](./db-archives) | `2026-01-16` | 867,177 | 20.33x | 5,080,069x | 1.96 % |
+| **Shuffle** | [`db-archives-shuffle/`](./db-archives-shuffle) | `2026-08-15` | 332,871 | 17.60x | 763,927x | 1.99 % |
+| **Roobet** | [`db-archives-roobet/`](./db-archives-roobet) | `2026-09-01` | 323,484 | 60.74x | 16,487,036x | 4.97 % |
+| **Goated** | [`db-archives-goated/`](./db-archives-goated) | `2026-09-30` | 203,475 | 11.94x | 66,555x | 2.00 % |
+| **Total** | | | **1,727,007** | | | |
 
-Figures are as of the October 2026 dump. A mean is dominated by a handful of extreme rounds, so compare sites on the median (close to 2x everywhere) rather than on it. Roobet's mean is the clearest case: one 16.5-million-x round in September 2026 accounts for most of it, and the following month's mean was 9.43x.
+Figures are as of the November 2026 dump. A mean is dominated by a handful of extreme rounds, so compare sites on the median (close to 2x everywhere) rather than on it. Roobet's mean is the clearest case: one 16.5-million-x round in September 2026 accounts for most of it, and every month since has averaged under 10x. Stake's single 5.08-million-x round in November 2026 lifted that month's mean to 76x against a median of 1.97x.
 
 <details>
 <summary><b>Month by month</b></summary>
@@ -238,6 +238,7 @@ Figures are as of the October 2026 dump. A mean is dominated by a handful of ext
 | `2026-08` | 88,325 | 30 | 14.37x | 1.97x | 396,866x | 1.94 % |
 | `2026-09` | 92,120 | 30 | 13.89x | 1.97x | 144,332x | 1.99 % |
 | `2026-10` | 94,759 | 31 | 15.45x | 1.97x | 303,045x | 1.94 % |
+| `2026-11` | 91,995 | 30 | 76.13x | 1.97x | 5,080,069x | 2.05 % |
 
 **Shuffle**
 
@@ -246,6 +247,7 @@ Figures are as of the October 2026 dump. A mean is dominated by a handful of ext
 | `2026-08` | 50,789 | 17 | 11.43x | 1.97x | 25,956x | 2.06 % |
 | `2026-09` | 91,526 | 30 | 18.65x | 1.97x | 763,927x | 1.94 % |
 | `2026-10` | 96,653 | 31 | 13.51x | 1.97x | 99,899x | 2.02 % |
+| `2026-11` | 93,903 | 30 | 24.12x | 1.97x | 632,458x | 1.96 % |
 
 **Roobet**
 
@@ -253,6 +255,7 @@ Figures are as of the October 2026 dump. A mean is dominated by a handful of ext
 |---|---:|---:|---:|---:|---:|---:|
 | `2026-09` | 105,583 | 30 | 166.48x | 1.90x | 16,487,036x | 4.95 % |
 | `2026-10` | 110,741 | 31 | 9.43x | 1.90x | 67,630x | 4.88 % |
+| `2026-11` | 107,160 | 30 | 9.58x | 1.90x | 27,545x | 5.07 % |
 
 **Goated**
 
@@ -260,10 +263,11 @@ Figures are as of the October 2026 dump. A mean is dominated by a handful of ext
 |---|---:|---:|---:|---:|---:|---:|
 | `2026-09` | 1,420 | 1 | 41.68x | 2.08x | 45,722x | 1.76 % |
 | `2026-10` | 102,191 | 31 | 10.95x | 1.99x | 39,990x | 2.00 % |
+| `2026-11` | 99,864 | 30 | 12.54x | 1.98x | 66,555x | 2.00 % |
 
 </details>
 
-The archive is about 150 MB of CSV. Gaps within a month are capture downtime, not missing rounds in the game itself. Each summary's `coverage.largestGapSeconds` and `resultsPerDay` show where they are.
+The archive is about 190 MB of CSV. Gaps within a month are capture downtime, not missing rounds in the game itself. Each summary's `coverage.largestGapSeconds` and `resultsPerDay` show where they are.
 
 ### Getting the data
 
@@ -278,7 +282,7 @@ cd crash-monitor
 git sparse-checkout set db-archives db-archives-shuffle db-archives-roobet db-archives-goated
 
 # A single month, straight over HTTP
-curl -O https://raw.githubusercontent.com/sebbourgeois/crash-monitor/master/db-archives/crash_2026-10.csv
+curl -O https://raw.githubusercontent.com/sebbourgeois/crash-monitor/master/db-archives/crash_2026-11.csv
 ```
 
 ### What's in it
@@ -297,7 +301,7 @@ Every site's directory has the same layout:
 ```python
 import pandas as pd
 
-df = pd.read_csv("db-archives/crash_2026-10.csv", parse_dates=["iso_utc"])
+df = pd.read_csv("db-archives/crash_2026-11.csv", parse_dates=["iso_utc"])
 print(df.multiplier.describe(), (df.multiplier < 1.01).mean())
 ```
 
