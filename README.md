@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="./public/assets/mark.svg" alt="" width="72" height="72" />
+
 # Crash Monitor
 
 *Real-time capture, storage and analysis of the Stake.com, Shuffle.com, Roobet.com and Goated.com Crash feeds.*
@@ -13,7 +15,7 @@
 
 [Features](#features) • [Getting started](#getting-started) • [Configuration](#configuration) • [Dashboards](#dashboards) • [Public dataset](#public-dataset) • [Monthly archives](#monthly-archives) • [API](#api) • [How it works](#how-it-works) • [Reliability](#reliability) • [Deployment](#deployment) • [Troubleshooting](#troubleshooting)
 
-<img src="./docs/live.png" alt="Live dashboard: site tabs, the running multiplier, the temperature gauge, the cold streak watch and the recent results feed" width="900" />
+<img src="./docs/live.webp" alt="Live dashboard for Stake.com: a round in progress at 2.54x, the temperature gauge reading Regular, the cold streak watch at 2 of 16, round statistics with trend lines, the multiplier distribution and a grid of recent rounds" width="900" />
 
 </div>
 
@@ -33,11 +35,12 @@ The monthly exports are committed to this repository, which makes it an open [da
 - **Four sites, one process**: each site runs in its own browser and writes to its own database. Track all of them or [pick the ones you want](#choosing-which-sites-to-track) with one setting. Adding a fifth is [one entry in `lib/sites.js`](#adding-a-site).
 - **Network-level capture**: Puppeteer and CDP (`Network.webSocketFrameReceived`) tap each feed directly, and four different wire formats are normalized to one event shape.
 - **SQLite persistence**: every round is stored through `better-sqlite3` in WAL mode, with an indexed millisecond timestamp for fast time-window queries.
-- **Live dashboard**: multiplier ticker, streak counters, result feed, distribution histogram, a cold / regular / hot temperature gauge and a cold streak watch.
+- **Live dashboard**: multiplier ticker, round statistics with trend lines over a selectable window, streak counters, a recent-rounds grid and list, a cold / regular / hot temperature gauge and a cold streak watch. It works on phones too.
 - **Analytics dashboard**: volume, mean, percentiles, distribution, rare-event gaps and top multipliers over any window from `1h` to `all`.
 - **Monthly archives**: `dump-monthly.sh` exports per-month CSV and JSON stats for every site, ready for cron.
 - **Notifications**: console, Telegram and desktop alerts for instant crashes (`< 1.01x`) and 1000x+ rounds, labelled by site.
 - **Built to run unattended**: per-site browser relaunch, a [stall watchdog](#stall-watchdog) for silent feed outages, scheduled browser recycling, and `/api/health` for external probes.
+- **Self-contained**: fonts, icons and Chart.js are served from `public/assets/`, so the dashboards load without any CDN.
 - **Deployable**: ships with a systemd unit template and a Docker Compose setup with a persistent volume.
 
 ### Supported sites
@@ -178,13 +181,19 @@ Both pages share a **Stake.com / Shuffle.com / Roobet.com / Goated.com** tab bar
 
 Use the information buttons on Temperature and Cold streak to see the baseline, historical records and odds.
 
+<div align="center">
+<img src="./docs/streak-odds.webp" alt="Cold streak odds dialog: the current run, the chance of a 16+ round streak starting in the next hour, 24 hours and 7 days, and the record streak" width="440" />
+&nbsp;&nbsp;
+<img src="./docs/mobile.webp" alt="Live dashboard for Roobet.com on a phone: the multiplier at 1.81x, the temperature gauge and the cold streak watch stacked in one column" width="260" />
+</div>
+
 > [!NOTE]
 > Both indicators describe the past, not the future. An unchanged game crosses ±2σ about 5% of the time, and the streak odds treat every round as an independent draw, so they are the same whenever the last run happened. On Stake, a run of 16+ rounds under 2.2x comes up about once a fortnight.
 
 ### Analytics (`/analytics.html`)
 
 <div align="center">
-<img src="./docs/analytics.png" alt="Analytics dashboard: tier distribution, games per day and mean multiplier per day" width="900" />
+<img src="./docs/analytics.webp" alt="Analytics dashboard for Stake.com over one month: overview cards, multiplier distribution, rare events, daily charts for rounds, average multiplier, 1,000x+ rounds and instant crashes, and the top 10 multipliers" width="900" />
 </div>
 
 - Period selector: `1h`, `3h`, `12h`, `1d`, `1w`, `1m`, `3m`, `6m`, `all`
@@ -453,7 +462,7 @@ flowchart LR
 | `lib/sites.js` | Everything site-specific: page URL, env var names and the frame parser |
 | `lib/store.js` | One SQLite file: schema, migration, history, analytics, temperature and streak odds |
 | `lib/monitor.js` | One site's capture loop: browser, retry, recycle, streaks, dedupe, staleness clock |
-| `public/` | Both dashboards. `site-tabs.js` is shared between them |
+| `public/` | Both dashboards. `site-tabs.js` and `dashboard.js` are shared between them, and `assets/` holds the self-hosted font, icons, illustration and Chart.js (sources in [`docs/dashboard-assets.md`](./docs/dashboard-assets.md)) |
 | `dump-monthly.sh`, `dump-last-month.sh` | Monthly archive export and its cron entry point |
 | `db-archives*/` | The committed monthly archives, one directory per site |
 | `stake-crash.service.example`, `Dockerfile`, `docker-compose.yml` | Deployment templates |
