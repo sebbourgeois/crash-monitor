@@ -3,123 +3,194 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CRASH // LIVE</title>
+  <meta name="theme-color" content="#0c0d12">
+  <title>Live dashboard · Crash Monitor</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>
-        <span class="brand-block"></span>
-        CRASH
-        <span class="brand-sub" id="brand-sub">live&nbsp;signal</span>
-      </h1>
+  <header class="topbar">
+    <div class="container header-content">
+      <h1 class="brand"><img src="assets/mark.svg" width="36" height="36" alt="">Crash Monitor</h1>
+      <nav aria-label="Main">
+        <a href="/" class="nav-link" data-keep-site aria-current="page">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#radio"/></svg>Live dashboard
+        </a>
+        <a href="/analytics.html" class="nav-link" data-keep-site>
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#analytics"/></svg>Analytics
+        </a>
+      </nav>
       <div class="header-right">
-        <a href="/analytics.html" class="nav-link" data-keep-site>Analytics →</a>
-        <button id="audio-toggle" class="audio-toggle" title="Toggle Sound Alerts">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+        <div id="status" class="status" role="status">Connecting</div>
+        <button id="audio-toggle" class="icon-button" aria-label="Sound alerts" aria-pressed="false" title="Enable sound alerts">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#muted"/></svg>
         </button>
-        <div id="status" class="status disconnected">Disconnected</div>
-      </div>
-    </header>
-
-    <div class="site-tabs" id="site-tabs"></div>
-
-    <section class="live-section">
-      <div class="live-display" id="live-display">
-        <span class="corner tl"></span><span class="corner tr"></span>
-        <span class="corner bl"></span><span class="corner br"></span>
-        <div class="live-status" id="live-status">WAITING</div>
-        <div class="live-multiplier" id="live-multiplier">1.00x</div>
-      </div>
-
-      <div class="temp-strip" id="temp-strip" data-label="none">
-        <div class="temp-head">
-          <div class="stat-label">Temperature <span class="temp-window" id="temp-window"></span></div>
-          <div class="temp-label" id="temp-label">--</div>
-        </div>
-        <div class="temp-gauge" title="Standard deviations from this site's all-time share of rounds under 2x. Right = more early crashes.">
-          <span class="temp-tick hot">HOT</span>
-          <div class="temp-track">
-            <span class="temp-band"></span>
-            <span class="temp-marker" id="temp-marker"></span>
-          </div>
-          <span class="temp-tick cold">COLD</span>
-        </div>
-        <div class="temp-detail" id="temp-detail">Waiting for enough history…</div>
-      </div>
-
-      <div class="temp-strip streak-strip" id="streak-strip" data-state="none" title="Odds assume every round is an independent draw at this site's all-time under-threshold rate. They are the same on any day, whenever the last run happened — a probability, not a prediction.">
-        <div class="temp-head">
-          <div class="stat-label">Cold streak watch <span class="temp-window" id="streak-rule"></span></div>
-          <div class="temp-label streak-current"><span id="streak-current">--</span><span class="streak-of" id="streak-of"></span></div>
-        </div>
-        <div class="streak-gauge">
-          <div class="streak-track">
-            <span class="streak-fill" id="streak-fill"></span>
-          </div>
-          <div class="streak-caption" id="streak-caption">Consecutive rounds under threshold, right now</div>
-        </div>
-        <div class="temp-detail streak-detail">
-          <div id="streak-odds">Not enough history yet.</div>
-          <div id="streak-history"></div>
-        </div>
-      </div>
-    </section>
-
-    <div class="dashboard-grid">
-      <div class="left-col">
-        <section class="panel">
-          <h2>01 / Last 1000 Games</h2>
-          <div class="stats-container">
-            <div class="stat-card">
-              <div class="stat-label">Average</div>
-              <div class="stat-value" id="stat-average">--</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-label">Median</div>
-              <div class="stat-value" id="stat-median">--</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-label">Max</div>
-              <div class="stat-value" id="stat-max">--</div>
-            </div>
-          </div>
-
-          <div class="streak-container">
-            <div class="stat-card streak">
-              <div class="stat-label">Since &lt;1.01x</div>
-              <div class="stat-value" id="stat-since1x">--</div>
-            </div>
-            <div class="stat-card streak">
-              <div class="stat-label">Since 1000x+</div>
-              <div class="stat-value" id="stat-since1000x">--</div>
-            </div>
-            <div class="stat-card streak">
-              <div class="stat-label">Since Double 1.00x</div>
-              <div class="stat-value" id="stat-since-double1x">--</div>
-            </div>
-          </div>
-
-          <div class="chart-container">
-            <canvas id="distributionChart"></canvas>
-          </div>
-        </section>
-      </div>
-
-      <div class="right-col">
-        <section class="panel">
-          <h2>02 / Recent Feed</h2>
-          <div id="results-grid" class="results-grid">
-            <!-- Pills injected by app.js -->
-          </div>
-        </section>
       </div>
     </div>
-  </div>
+  </header>
 
+  <main class="container">
+    <div class="toolbar">
+      <div class="site-tabs" id="site-tabs" role="group" aria-label="Site"></div>
+      <div class="clock">
+        <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#clock"/></svg>
+        <time id="clock"></time> UTC
+      </div>
+    </div>
+
+    <div class="dashboard-grid">
+      <section class="live-display waiting" id="live-display" aria-labelledby="round-heading">
+        <div class="panel-heading">
+          <h2 id="round-heading"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#pulse"/></svg>Live multiplier</h2>
+          <button class="icon-button" id="expand" aria-label="Enter fullscreen" title="Enter fullscreen" hidden>
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#expand"/></svg>
+          </button>
+        </div>
+        <div class="live-reading">
+          <div class="live-multiplier"><span id="live-multiplier">1.00</span><span class="unit">x</span></div>
+          <div class="live-status" id="live-status" role="status">Waiting for next round</div>
+        </div>
+        <div class="last-round">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#history"/></svg>
+          Last round <strong id="last-result">—</strong>
+        </div>
+      </section>
+
+      <div class="indicators">
+        <section class="panel indicator temperature" id="temp-strip" data-label="none">
+          <div class="panel-heading">
+            <h2>
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#temperature"/></svg>Temperature
+              <button class="info" data-dialog="temperature-details" aria-label="Temperature details" title="Temperature details">
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#info"/></svg>
+              </button>
+            </h2>
+            <span class="temp-label" id="temp-label">—</span>
+          </div>
+          <div class="temp-gauge" aria-hidden="true">
+            <svg class="icon hot"><use href="assets/icons.svg#flame"/></svg>
+            <div class="temp-track">
+              <span class="temp-band"></span>
+              <span class="temp-marker" id="temp-marker"></span>
+            </div>
+            <svg class="icon cold"><use href="assets/icons.svg#snow"/></svg>
+          </div>
+          <div class="indicator-detail">
+            <span id="temp-summary">Waiting for history…</span>
+            <span id="temp-window"></span>
+          </div>
+        </section>
+
+        <section class="panel indicator streak" id="streak-strip" data-state="none">
+          <div class="panel-heading">
+            <h2>
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#snow"/></svg>Cold streak
+              <button class="info" data-dialog="streak-details" aria-label="Cold streak details" title="Cold streak details">
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#info"/></svg>
+              </button>
+            </h2>
+            <div class="streak-count"><strong id="streak-current">—</strong><span id="streak-of"></span></div>
+          </div>
+          <div class="streak-track" id="streak-track" aria-hidden="true"></div>
+          <div class="indicator-detail">
+            <span id="streak-rule">Waiting for history…</span>
+            <button class="text-button" data-dialog="streak-details">
+              View odds <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#right"/></svg>
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel statistics">
+        <div class="panel-heading">
+          <h2><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#bars"/></svg>Round statistics</h2>
+          <label class="range">
+            <select id="round-limit" aria-label="Rounds for statistics and distribution">
+              <option value="50">Last 50 rounds</option>
+              <option value="100">Last 100 rounds</option>
+              <option value="500">Last 500 rounds</option>
+              <option value="1000" selected>Last 1,000 rounds</option>
+            </select>
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#down"/></svg>
+          </label>
+        </div>
+        <div class="stats-container">
+          <div class="stat-card average">
+            <div class="stat-label">Average</div>
+            <div class="stat-value" id="stat-average">—</div>
+            <svg class="sparkline" viewBox="0 0 240 46" preserveAspectRatio="none" aria-hidden="true"></svg>
+          </div>
+          <div class="stat-card median">
+            <div class="stat-label">Median</div>
+            <div class="stat-value" id="stat-median">—</div>
+            <svg class="sparkline" viewBox="0 0 240 46" preserveAspectRatio="none" aria-hidden="true"></svg>
+          </div>
+          <div class="stat-card maximum">
+            <div class="stat-label">Maximum</div>
+            <div class="stat-value" id="stat-max">—</div>
+            <svg class="sparkline" viewBox="0 0 240 46" preserveAspectRatio="none" aria-hidden="true"></svg>
+          </div>
+        </div>
+        <div class="since">
+          <div>
+            <div class="stat-label"><i class="dot red"></i>Since &lt;1.01x</div>
+            <strong id="stat-since1x">—</strong>
+          </div>
+          <div>
+            <div class="stat-label"><i class="dot turquoise"></i>Since 1,000x+</div>
+            <strong id="stat-since1000x">—</strong>
+          </div>
+          <div>
+            <div class="stat-label"><i class="dot purple"></i>Since double 1.00x</div>
+            <strong id="stat-since-double1x">—</strong>
+          </div>
+        </div>
+        <div class="distribution-section">
+          <h2><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#pie"/></svg>Multiplier distribution</h2>
+          <div id="distribution" class="distribution"></div>
+        </div>
+      </section>
+
+      <section class="panel feed">
+        <div class="panel-heading">
+          <h2><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#history"/></svg>Recent rounds</h2>
+          <div class="view-switch" role="group" aria-label="Recent rounds layout">
+            <button aria-pressed="true" aria-label="Grid view" title="Grid view" data-view="grid">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#grid"/></svg>
+            </button>
+            <button aria-pressed="false" aria-label="List view" title="List view" data-view="list">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#list"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="feed-body">
+          <div id="results-grid" class="results-grid" data-view="grid" tabindex="0" role="region" aria-label="Recent rounds, newest first"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="temperature-details" aria-labelledby="temperature-title">
+    <div class="panel-heading">
+      <h2 id="temperature-title"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#temperature"/></svg>Temperature</h2>
+      <button class="icon-button" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"/></svg></button>
+    </div>
+    <p id="temp-detail"></p>
+    <p>The gauge compares recent rounds under 2x with this site’s earlier history. A shift of two standard deviations toward more early crashes reads cold. A shift toward fewer reads hot.</p>
+  </dialog>
+  <dialog id="streak-details" aria-labelledby="streak-title">
+    <div class="panel-heading">
+      <h2 id="streak-title"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#snow"/></svg>Cold streak odds</h2>
+      <button class="icon-button" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"/></svg></button>
+    </div>
+    <p id="streak-caption"></p>
+    <div id="streak-odds"></div>
+    <p id="streak-history"></p>
+    <p>These estimates assume independent rounds at this site’s historical rate. A past streak has no effect on the next round.</p>
+  </dialog>
   <script src="site-tabs.js"></script>
+  <script src="dashboard.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
