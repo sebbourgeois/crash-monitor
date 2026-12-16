@@ -55,19 +55,32 @@ const SiteTabs = (() => {
     sites.forEach(site => {
       const btn = document.createElement('button');
       btn.dataset.site = site.key;
-      btn.className = site.key === active ? 'active' : '';
-      btn.textContent = site.tab || site.label;
+      btn.setAttribute('aria-pressed', site.key === active);
+      if (['stake', 'shuffle', 'roobet', 'goated'].includes(site.key)) {
+        btn.innerHTML = `<svg class="site-mark" aria-hidden="true"><use href="assets/icons.svg#${site.key}"/></svg>`;
+      }
+      const name = site.tab || site.label;
+      const label = document.createElement('span');
+      label.textContent = name.replace(/\.com$/, '');
+      if (name.endsWith('.com')) {
+        const suffix = document.createElement('span');
+        suffix.className = 'tab-suffix';
+        suffix.textContent = '.com';
+        label.append(suffix);
+      }
+      btn.append(label);
       // A site left running as archive-only still has data worth browsing, so
       // the tab stays clickable and is only marked.
       if (site.enabled === false) {
         btn.title = 'Capture disabled — showing archived data only';
         const dot = document.createElement('span');
         dot.className = 'tab-offline';
+        dot.setAttribute('aria-label', 'Archive only');
         btn.appendChild(dot);
       }
       btn.onclick = () => {
-        if (btn.classList.contains('active')) return;
-        container.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === btn));
+        if (btn.getAttribute('aria-pressed') === 'true') return;
+        container.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === btn));
         remember(site.key);
         onChange(site.key);
       };

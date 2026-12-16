@@ -169,12 +169,14 @@ Both pages share a **Stake.com / Shuffle.com / Roobet.com / Goated.com** tab bar
 
 ### Live (`/`)
 
-- Live multiplier with `PREPARING` / `STARTING` / `CRASHING...` / `CRASHED` states
-- Average, median and max over the last 1000 rounds
+- Live multiplier with round status, the previous result and a fullscreen view on supported browsers
+- Average, median, maximum and multiplier distribution for the last 50, 100, 500 or 1,000 rounds. The trend lines group consecutive rounds from oldest to newest on a logarithmic scale.
 - Streak counters: rounds since the last `< 1.01x`, the last `1000x+`, and the last back-to-back `< 1.01x`
-- Distribution histogram and a colour-coded feed of recent results, with optional sound alerts for instant crashes, 100x+ and 1000x+ rounds
+- Colour-coded grid of recent results with a list view for timestamps and game IDs. Sound alerts are optional for instant crashes, 100x+ and 1000x+ rounds.
 - **Temperature gauge**: labels the current stretch `COLD`, `REGULAR` or `HOT`. It takes the last `TEMPERATURE_WINDOW` rounds (about two hours), measures the share that ended under 2x, and scores it as a z-score against that site's own all-time share. Past ±2σ the label flips to `COLD` (more early crashes than usual) or `HOT` (fewer).
 - **Cold streak watch**: the current run of rounds under `STREAK_UNDER_X`, the site's record, how many runs of `STREAK_MIN_LEN` or more the archive holds, and the odds of one starting in the next hour, day or week.
+
+Use the information buttons on Temperature and Cold streak to see the baseline, historical records and odds.
 
 > [!NOTE]
 > Both indicators describe the past, not the future. An unchanged game crosses ±2σ about 5% of the time, and the streak odds treat every round as an independent draw, so they are the same whenever the last run happened. On Stake, a run of 16+ rounds under 2.2x comes up about once a fortnight.

@@ -3,95 +3,109 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CRASH // ANALYTICS</title>
+  <meta name="theme-color" content="#0c0d12">
+  <title>Analytics · Crash Monitor</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>
-        <span class="brand-block"></span>
-        CRASH
-        <span class="brand-sub" id="brand-sub">analytics</span>
-      </h1>
+  <header class="topbar">
+    <div class="container header-content">
+      <h1 class="brand"><img src="assets/mark.svg" width="36" height="36" alt="">Crash Monitor</h1>
+      <nav aria-label="Main">
+        <a href="/" class="nav-link" data-keep-site>
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#radio"/></svg>Live dashboard
+        </a>
+        <a href="/analytics.html" class="nav-link" data-keep-site aria-current="page">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#analytics"/></svg>Analytics
+        </a>
+      </nav>
       <div class="header-right">
-        <a href="/" class="nav-link" data-keep-site>← Live Dashboard</a>
+        <div class="clock">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#clock"/></svg>
+          <time id="clock"></time> UTC
+        </div>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <div class="site-tabs" id="site-tabs"></div>
-
-    <div class="period-selector" id="period-selector">
-      <button data-period="1h">1H</button>
-      <button data-period="3h">3H</button>
-      <button data-period="12h">12H</button>
-      <button data-period="1d">1D</button>
-      <button data-period="1w">1W</button>
-      <button data-period="1m">1M</button>
-      <button data-period="3m">3M</button>
-      <button data-period="6m">6M</button>
-      <button data-period="all" class="active">ALL</button>
+  <main class="container">
+    <div class="toolbar">
+      <div class="site-tabs" id="site-tabs" role="group" aria-label="Site"></div>
+      <div class="period-selector" id="period-selector" role="group" aria-label="Time range">
+        <button data-period="1h">1H</button>
+        <button data-period="3h">3H</button>
+        <button data-period="12h">12H</button>
+        <button data-period="1d">1D</button>
+        <button data-period="1w">1W</button>
+        <button data-period="1m">1M</button>
+        <button data-period="3m">3M</button>
+        <button data-period="6m">6M</button>
+        <button data-period="all" aria-pressed="true">All</button>
+      </div>
     </div>
 
-    <section class="panel">
-      <h2>01 / Overview</h2>
-      <div class="stats-container" id="overview-cards"></div>
-    </section>
+    <p id="analytics-status" class="panel" role="status">Loading analytics…</p>
+    <div id="analytics" hidden>
+      <section class="panel overview">
+        <h2><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#bars"/></svg>Overview</h2>
+        <div class="stats-container" id="overview-cards"></div>
+      </section>
 
-    <section class="panel">
-      <h2>02 / Rare Events</h2>
-      <div class="stats-container" id="rare-cards"></div>
-    </section>
-
-    <section class="panel">
-      <h2>03 / Distribution</h2>
-      <div class="chart-container chart-tall">
-        <canvas id="chart-distribution"></canvas>
-      </div>
-    </section>
-
-    <div class="dashboard-grid analytics-charts">
       <section class="panel">
-        <h2 id="title-volume">Games Over Time</h2>
+        <h2><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#pie"/></svg>Multiplier distribution</h2>
+        <div id="distribution" class="distribution"></div>
+      </section>
+
+      <section class="panel">
+        <h2><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#spark"/></svg>Rare events</h2>
+        <div class="rare" id="rare-cards"></div>
+      </section>
+
+      <section class="panel">
+        <h2><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#analytics"/></svg><span id="title-volume">Rounds over time</span></h2>
         <div class="chart-container">
-          <canvas id="chart-volume"></canvas>
+          <canvas id="chart-volume" aria-labelledby="title-volume" role="img"></canvas>
         </div>
       </section>
       <section class="panel">
-        <h2 id="title-mean">Mean Multiplier Over Time</h2>
+        <h2><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#pulse"/></svg><span id="title-mean">Average multiplier over time</span></h2>
         <div class="chart-container">
-          <canvas id="chart-mean"></canvas>
+          <canvas id="chart-mean" aria-labelledby="title-mean" role="img"></canvas>
         </div>
       </section>
       <section class="panel">
-        <h2 id="title-1000x">1000x+ Over Time</h2>
+        <h2><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#analytics"/></svg><span id="title-1000x">1,000x+ over time</span></h2>
         <div class="chart-container">
-          <canvas id="chart-1000x"></canvas>
+          <canvas id="chart-1000x" aria-labelledby="title-1000x" role="img"></canvas>
         </div>
       </section>
       <section class="panel">
-        <h2 id="title-instant">Instant Crashes Over Time</h2>
+        <h2><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#analytics"/></svg><span id="title-instant">Instant crashes over time</span></h2>
         <div class="chart-container">
-          <canvas id="chart-instant"></canvas>
+          <canvas id="chart-instant" aria-labelledby="title-instant" role="img"></canvas>
         </div>
+      </section>
+
+      <section class="panel leaderboard">
+        <h2><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#trophy"/></svg>Top 10 multipliers</h2>
+        <div class="table-wrap">
+          <table class="data-table" id="top-table">
+            <thead>
+              <tr><th>#</th><th>Multiplier</th><th>When</th><th>Game ID</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="footnote" id="footnote"></p>
       </section>
     </div>
+  </main>
 
-    <section class="panel">
-      <h2>08 / Top 10 Multipliers</h2>
-      <div class="table-wrap">
-        <table class="data-table" id="top-table">
-          <thead>
-            <tr><th>#</th><th>Multiplier</th><th>When</th><th>Game ID</th></tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </div>
-      <p class="footnote" id="footnote"></p>
-    </section>
-  </div>
+  <script src="assets/chart.umd.js"></script>
   <script src="site-tabs.js"></script>
+  <script src="dashboard.js"></script>
   <script src="analytics.js"></script>
 </body>
 </html>
