@@ -1,0 +1,286 @@
+{
+  "month": "2026-12",
+  "generatedAt": "2027-01-01T07:37:02.397Z",
+  "source": "roobet_crash_results.db",
+  "csvFile": "crash_2026-12.csv",
+  "rows": 110484,
+  "firstResult": "2026-12-01T00:00:22.920Z",
+  "lastResult": "2026-12-31T23:59:53.944Z",
+  "coverage": {
+    "daysWithData": 31,
+    "largestGapSeconds": 256,
+    "largestGapStart": "2026-12-24T01:54:09.815Z"
+  },
+  "multiplier": {
+    "min": 1,
+    "max": 235401.38,
+    "mean": 12.002361,
+    "median": 1.91,
+    "p25": 1.27,
+    "p75": 3.82,
+    "p90": 9.42,
+    "p95": 18.87,
+    "p99": 96.59
+  },
+  "distribution": [
+    {
+      "tier": "red",
+      "range": "< 1.01x",
+      "count": 5357,
+      "percent": 4.8487
+    },
+    {
+      "tier": "orange",
+      "range": "1.01x - 1.99x",
+      "count": 52327,
+      "percent": 47.3616
+    },
+    {
+      "tier": "green",
+      "range": "2x - 99.99x",
+      "count": 51738,
+      "percent": 46.8285
+    },
+    {
+      "tier": "purple",
+      "range": "100x - 999.99x",
+      "count": 953,
+      "percent": 0.8626
+    },
+    {
+      "tier": "turquoise",
+      "range": ">= 1000x",
+      "count": 109,
+      "percent": 0.0987
+    }
+  ],
+  "thresholds": [
+    {
+      "atLeast": 1.01,
+      "count": 105127,
+      "percent": 95.1513
+    },
+    {
+      "atLeast": 2,
+      "count": 52800,
+      "percent": 47.7897
+    },
+    {
+      "atLeast": 5,
+      "count": 20924,
+      "percent": 18.9385
+    },
+    {
+      "atLeast": 10,
+      "count": 10382,
+      "percent": 9.3968
+    },
+    {
+      "atLeast": 50,
+      "count": 2108,
+      "percent": 1.908
+    },
+    {
+      "atLeast": 100,
+      "count": 1062,
+      "percent": 0.9612
+    },
+    {
+      "atLeast": 1000,
+      "count": 109,
+      "percent": 0.0987
+    }
+  ],
+  "instantCrashes": {
+    "count": 5357,
+    "percent": 4.8487
+  },
+  "resultsPerDay": [
+    {
+      "date": "2026-12-01",
+      "count": 3558
+    },
+    {
+      "date": "2026-12-02",
+      "count": 3544
+    },
+    {
+      "date": "2026-12-03",
+      "count": 3587
+    },
+    {
+      "date": "2026-12-04",
+      "count": 3619
+    },
+    {
+      "date": "2026-12-05",
+      "count": 3608
+    },
+    {
+      "date": "2026-12-06",
+      "count": 3535
+    },
+    {
+      "date": "2026-12-07",
+      "count": 3664
+    },
+    {
+      "date": "2026-12-08",
+      "count": 3564
+    },
+    {
+      "date": "2026-12-09",
+      "count": 3515
+    },
+    {
+      "date": "2026-12-10",
+      "count": 3576
+    },
+    {
+      "date": "2026-12-11",
+      "count": 3525
+    },
+    {
+      "date": "2026-12-12",
+      "count": 3617
+    },
+    {
+      "date": "2026-12-13",
+      "count": 3622
+    },
+    {
+      "date": "2026-12-14",
+      "count": 3633
+    },
+    {
+      "date": "2026-12-15",
+      "count": 3539
+    },
+    {
+      "date": "2026-12-16",
+      "count": 3560
+    },
+    {
+      "date": "2026-12-17",
+      "count": 3536
+    },
+    {
+      "date": "2026-12-18",
+      "count": 3587
+    },
+    {
+      "date": "2026-12-19",
+      "count": 3587
+    },
+    {
+      "date": "2026-12-20",
+      "count": 3578
+    },
+    {
+      "date": "2026-12-21",
+      "count": 3495
+    },
+    {
+      "date": "2026-12-22",
+      "count": 3469
+    },
+    {
+      "date": "2026-12-23",
+      "count": 3613
+    },
+    {
+      "date": "2026-12-24",
+      "count": 3548
+    },
+    {
+      "date": "2026-12-25",
+      "count": 3482
+    },
+    {
+      "date": "2026-12-26",
+      "count": 3548
+    },
+    {
+      "date": "2026-12-27",
+      "count": 3570
+    },
+    {
+      "date": "2026-12-28",
+      "count": 3556
+    },
+    {
+      "date": "2026-12-29",
+      "count": 3598
+    },
+    {
+      "date": "2026-12-30",
+      "count": 3517
+    },
+    {
+      "date": "2026-12-31",
+      "count": 3534
+    }
+  ],
+  "topMultipliers": [
+    {
+      "gameId": "6b2cb919ccb0488ba4d452cc",
+      "multiplier": 235401.38,
+      "timestamp": "2026-12-24T06:21:34.029Z",
+      "ts_ms": 1798093294029
+    },
+    {
+      "gameId": "6b15e0622aaecdb738b93808",
+      "multiplier": 21946.4,
+      "timestamp": "2026-12-06T22:26:23.819Z",
+      "ts_ms": 1796595983819
+    },
+    {
+      "gameId": "6b345115bc23ebaaa4abdb3d",
+      "multiplier": 17457.43,
+      "timestamp": "2026-12-30T00:35:10.625Z",
+      "ts_ms": 1798590910625
+    },
+    {
+      "gameId": "6b1749dc2c0942eeea81fbe9",
+      "multiplier": 16403.09,
+      "timestamp": "2026-12-08T00:08:35.973Z",
+      "ts_ms": 1796688515973
+    },
+    {
+      "gameId": "6b2575b7e99aa699fd72b5ec",
+      "multiplier": 14490.23,
+      "timestamp": "2026-12-18T18:07:25.538Z",
+      "ts_ms": 1797617245538
+    },
+    {
+      "gameId": "6b322b3b94d06c317d1fe1d6",
+      "multiplier": 13558.46,
+      "timestamp": "2026-12-28T09:29:03.856Z",
+      "ts_ms": 1798450143856
+    },
+    {
+      "gameId": "6b0fde53ad3781f4a13f2345",
+      "multiplier": 10811.35,
+      "timestamp": "2026-12-02T09:03:48.815Z",
+      "ts_ms": 1796202228815
+    },
+    {
+      "gameId": "6b1f5535948538a43683eca3",
+      "multiplier": 10682.61,
+      "timestamp": "2026-12-14T02:35:02.822Z",
+      "ts_ms": 1797215702822
+    },
+    {
+      "gameId": "6b27c630b63dbaf48918e44b",
+      "multiplier": 9252.76,
+      "timestamp": "2026-12-20T12:15:10.621Z",
+      "ts_ms": 1797768910621
+    },
+    {
+      "gameId": "6b1dff89948538a4367a17a7",
+      "multiplier": 8204.2,
+      "timestamp": "2026-12-13T02:17:10.719Z",
+      "ts_ms": 1797128230719
+    }
+  ]
+}

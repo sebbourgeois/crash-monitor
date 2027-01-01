@@ -1,0 +1,166 @@
+{
+  "month": "2027-01",
+  "generatedAt": "2027-01-01T07:36:30.685Z",
+  "source": "roobet_crash_results.db",
+  "csvFile": "crash_2027-01.csv",
+  "rows": 1082,
+  "firstResult": "2027-01-01T00:01:29.927Z",
+  "lastResult": "2027-01-01T07:36:30.480Z",
+  "coverage": {
+    "daysWithData": 1,
+    "largestGapSeconds": 213,
+    "largestGapStart": "2027-01-01T02:12:59.050Z"
+  },
+  "multiplier": {
+    "min": 1,
+    "max": 5295.53,
+    "mean": 13.249824,
+    "median": 1.99,
+    "p25": 1.3,
+    "p75": 3.9,
+    "p90": 11.38,
+    "p95": 24.35,
+    "p99": 154.16
+  },
+  "distribution": [
+    {
+      "tier": "red",
+      "range": "< 1.01x",
+      "count": 37,
+      "percent": 3.4196
+    },
+    {
+      "tier": "orange",
+      "range": "1.01x - 1.99x",
+      "count": 505,
+      "percent": 46.6728
+    },
+    {
+      "tier": "green",
+      "range": "2x - 99.99x",
+      "count": 524,
+      "percent": 48.4288
+    },
+    {
+      "tier": "purple",
+      "range": "100x - 999.99x",
+      "count": 15,
+      "percent": 1.3863
+    },
+    {
+      "tier": "turquoise",
+      "range": ">= 1000x",
+      "count": 1,
+      "percent": 0.0924
+    }
+  ],
+  "thresholds": [
+    {
+      "atLeast": 1.01,
+      "count": 1045,
+      "percent": 96.5804
+    },
+    {
+      "atLeast": 2,
+      "count": 540,
+      "percent": 49.9076
+    },
+    {
+      "atLeast": 5,
+      "count": 217,
+      "percent": 20.0555
+    },
+    {
+      "atLeast": 10,
+      "count": 121,
+      "percent": 11.183
+    },
+    {
+      "atLeast": 50,
+      "count": 35,
+      "percent": 3.2348
+    },
+    {
+      "atLeast": 100,
+      "count": 16,
+      "percent": 1.4787
+    },
+    {
+      "atLeast": 1000,
+      "count": 1,
+      "percent": 0.0924
+    }
+  ],
+  "instantCrashes": {
+    "count": 37,
+    "percent": 3.4196
+  },
+  "resultsPerDay": [
+    {
+      "date": "2027-01-01",
+      "count": 1082
+    }
+  ],
+  "topMultipliers": [
+    {
+      "gameId": "6b36fdedae29e19dcf50d427",
+      "multiplier": 5295.53,
+      "timestamp": "2027-01-01T01:16:51.352Z",
+      "ts_ms": 1798766211352
+    },
+    {
+      "gameId": "6b3711a1ae29e19dcf51c8aa",
+      "multiplier": 553.28,
+      "timestamp": "2027-01-01T02:40:17.012Z",
+      "ts_ms": 1798771217012
+    },
+    {
+      "gameId": "6b37049bae29e19dcf512bd7",
+      "multiplier": 440.25,
+      "timestamp": "2027-01-01T01:44:40.457Z",
+      "ts_ms": 1798767880457
+    },
+    {
+      "gameId": "6b3740a0ae29e19dcf536585",
+      "multiplier": 410.75,
+      "timestamp": "2027-01-01T06:00:43.370Z",
+      "ts_ms": 1798783243370
+    },
+    {
+      "gameId": "6b372905ae29e19dcf52c40a",
+      "multiplier": 386.08,
+      "timestamp": "2027-01-01T04:19:58.480Z",
+      "ts_ms": 1798777198480
+    },
+    {
+      "gameId": "6b373f85ae29e19dcf535b38",
+      "multiplier": 266.35,
+      "timestamp": "2027-01-01T05:55:52.691Z",
+      "ts_ms": 1798782952691
+    },
+    {
+      "gameId": "6b375314ae29e19dcf54139e",
+      "multiplier": 199.49,
+      "timestamp": "2027-01-01T07:19:15.454Z",
+      "ts_ms": 1798787955454
+    },
+    {
+      "gameId": "6b375087ae29e19dcf54003a",
+      "multiplier": 197.85,
+      "timestamp": "2027-01-01T07:08:21.569Z",
+      "ts_ms": 1798787301569
+    },
+    {
+      "gameId": "6b36ec7bae29e19dcf4fc39b",
+      "multiplier": 192.8,
+      "timestamp": "2027-01-01T00:01:29.927Z",
+      "ts_ms": 1798761689927
+    },
+    {
+      "gameId": "6b371a8fae29e19dcf522fa5",
+      "multiplier": 158.93,
+      "timestamp": "2027-01-01T03:18:02.470Z",
+      "ts_ms": 1798773482470
+    }
+  ]
+}
